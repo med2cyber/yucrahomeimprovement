@@ -152,6 +152,7 @@ p { margin: 0 0 var(--space-4); }
 .gallery-card { overflow: hidden; margin: 0; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-surface-raised); box-shadow: var(--shadow-sm); transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition); }
 .gallery-card:hover { border-color: var(--color-primary-500); box-shadow: var(--shadow-md); transform: translateY(-2px); }
 .gallery-card[hidden] { display: none; }
+#gallery-start { scroll-margin-top: 6rem; }
 .gallery-card img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; background: var(--color-surface-soft); }
 .gallery-card__video { position: relative; aspect-ratio: 3 / 4; background: #000; }
 .gallery-card__video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
