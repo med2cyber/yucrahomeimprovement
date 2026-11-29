@@ -54,6 +54,7 @@ if (galleryFilters && galleryItems.length) {
     const filter = button.dataset.galleryFilter;
     const filterLabel = button.textContent.trim();
     let visibleCount = 0;
+    let visibleVideos = 0;
 
     galleryFilters.querySelectorAll('[data-gallery-filter]').forEach((filterButton) => {
       filterButton.setAttribute('aria-pressed', String(filterButton === button));
@@ -62,12 +63,22 @@ if (galleryFilters && galleryItems.length) {
     galleryItems.forEach((item) => {
       const visible = filter === 'all' || item.dataset.galleryCategory === filter;
       item.hidden = !visible;
-      if (visible) visibleCount += 1;
+      const video = item.querySelector('video');
+      if (visible) {
+        visibleCount += 1;
+        if (video) visibleVideos += 1;
+      } else {
+        video?.pause();
+      }
     });
 
     if (galleryStatus) {
-      const category = filter === 'all' ? '' : ` in ${filterLabel}`;
-      galleryStatus.textContent = `Showing ${visibleCount} project photo${visibleCount === 1 ? '' : 's'}${category}.`;
+      const photoCount = visibleCount - visibleVideos;
+      const photos = `${photoCount} project photo${photoCount === 1 ? '' : 's'}`;
+      const videos = `${visibleVideos} video${visibleVideos === 1 ? '' : 's'}`;
+      const counts = filter === 'videos' ? videos : [photos, visibleVideos ? videos : ''].filter(Boolean).join(' and ');
+      const category = filter === 'all' || filter === 'videos' ? '' : ` in ${filterLabel}`;
+      galleryStatus.textContent = `Showing ${counts}${category}.`;
     }
   });
 }
