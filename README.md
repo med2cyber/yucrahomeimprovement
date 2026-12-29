@@ -62,7 +62,10 @@ This project also serves as the **Reference Implementation (RI-001)** for the **
 
 ## Forms
 
-- Formspree
+- Web3Forms (`https://api.web3forms.com/submit`)
+- Estimate form: `contact.html`; client-side submission handler: `src/js/main.js`.
+- `access_key` is a public Web3Forms form identifier; the verified recipient email is configured in Web3Forms.
+- After deployment, submit an authorized test request and verify inbox delivery, Spam/Junk, and Reply-To. API success does not guarantee email delivery.
 
 ## Analytics
 
@@ -176,7 +179,7 @@ GitHub Pages Deployment
 
 ### Integrations
 
-- [ ] Formspree
+- [x] Web3Forms estimate form (email delivery verification pending)
 - [ ] Google Analytics
 - [ ] Google Search Console
 - [ ] Professional Email Forwarding
