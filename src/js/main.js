@@ -98,10 +98,11 @@ if (estimateForm) {
 
   estimateForm.addEventListener('submit', async (event) => {
     event.preventDefault();
-    const endpoint = estimateForm.action;
+    if (submitButton.disabled) return;
 
-    if (endpoint.includes('/FORM_ID')) {
-      showFormStatus('This form is not connected yet. Please add the Formspree form ID before accepting requests.', 'error');
+    const accessKey = estimateForm.elements.namedItem('access_key')?.value;
+    if (!accessKey || accessKey === 'WEB3FORMS_ACCESS_KEY_PLACEHOLDER') {
+      showFormStatus('This form is not connected yet. Please contact us by phone.', 'error');
       return;
     }
 
@@ -111,18 +112,19 @@ if (estimateForm) {
     delete formStatus.dataset.state;
 
     try {
-      const response = await fetch(endpoint, {
+      const response = await fetch(estimateForm.action, {
         method: 'POST',
         body: new FormData(estimateForm),
         headers: { Accept: 'application/json' },
       });
 
-      if (!response.ok) throw new Error('Form submission failed');
+      const result = await response.json();
+      if (!response.ok || result?.success !== true) throw new Error('Web3Forms did not confirm submission');
 
       estimateForm.reset();
       showFormStatus("Thank you. Your estimate request has been received. Yucra's Home Improvement will follow up with you soon.", 'success');
     } catch {
-      showFormStatus('We could not send your request. Please review your information and try again.', 'error');
+      showFormStatus('We could not send your request. Please review your information and try again or call us.', 'error');
     } finally {
       submitButton.disabled = false;
       submitButton.textContent = defaultButtonText;
